@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Новый пост{% endblock %}
+
+{% block content %}
+<div class="vk-form-card">
+    <h5 class="vk-form-title">Создание нового поста</h5>
+    
+    <form method="post" novalidate>
+        {% csrf_token %}
+        
+        <div class="mb-4">
+            <label for="{{ form.title.id_for_label }}" class="form-label fw-bold mb-2">
+                Заголовок
+            </label>
+            <input type="text" 
+                   name="{{ form.title.name }}" 
+                   id="{{ form.title.id_for_label }}" 
+                   class="vk-form-control" 
+                   placeholder="О чем будет ваш пост?"
+                   value="{{ form.title.value|default:'' }}">
+            {% if form.title.errors %}
+                <div class="text-danger small mt-2">
+                    {{ form.title.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-4">
+            <label for="{{ form.content.id_for_label }}" class="form-label fw-bold mb-2">
+                Содержание
+            </label>
+            <textarea name="{{ form.content.name }}" 
+                      id="{{ form.content.id_for_label }}" 
+                      class="vk-form-control" 
+                      rows="8"
+                      placeholder="Поделитесь своими мыслями...">{{ form.content.value|default:'' }}</textarea>
+            {% if form.content.errors %}
+                <div class="text-danger small mt-2">
+                    {{ form.content.errors }}
+                </div>
+            {% endif %}
+            <div class="form-text mt-2">
+                Вы можете использовать простые HTML-теги или Markdown
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between pt-3 border-top">
+            <a href="{% url 'post_list' %}" class="vk-btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Назад
+            </a>
+            <button type="submit" class="vk-btn-primary">
+                <i class="fas fa-paper-plane me-2"></i>Опубликовать
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

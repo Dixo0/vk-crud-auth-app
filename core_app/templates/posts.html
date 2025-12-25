@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Новости{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated %}
+<div class="vk-form-card mb-4">
+    <div class="text-center mb-3">
+        <h5 class="vk-form-title mb-0">Что у вас нового?</h5>
+    </div>
+    <div class="text-center">
+        <a href="{% url 'create_post' %}" class="vk-btn-primary">
+            <i class="fas fa-edit me-2"></i>Написать пост
+        </a>
+    </div>
+</div>
+{% endif %}
+
+{% if not posts %}
+<div class="vk-form-card text-center py-5">
+    <i class="fas fa-newspaper fa-3x text-muted mb-3"></i>
+    <h5 class="mb-3">Здесь пока нет постов</h5>
+    <p class="text-muted mb-4">Будьте первым, кто поделится своими мыслями!</p>
+    {% if not user.is_authenticated %}
+    <div>
+        <a href="{% url 'login' %}" class="vk-btn-primary me-2">Войти</a>
+        <a href="{% url 'register_view' %}" class="vk-btn-secondary">Зарегистрироваться</a>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+{% for post in posts %}
+<div class="vk-post-card">
+    <div class="vk-post-header">
+        <div class="vk-avatar">
+            {{ post.user.username|first|upper }}
+        </div>
+        <div class="vk-post-info">
+            <h5>{{ post.user.username }}</h5>
+            <div class="time">
+                <i class="far fa-clock me-1"></i>{{ post.created_at|date:"d.m.Y в H:i" }}
+                {% if post.updated_at != post.created_at %}
+                <span class="ms-2"><i class="fas fa-edit me-1"></i>ред.</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="vk-post-title">
+        {{ post.title }}
+    </div>
+
+    <div class="vk-post-content">
+        {{ post.content|linebreaks }}
+    </div>
+
+    <div class="vk-post-actions">
+        <a href="{% url 'post_detail' post.pk %}" class="vk-action-btn">
+            <i class="far fa-eye"></i> Подробнее
+        </a>
+
+        {% if user == post.user %}
+        <a href="{% url 'update_post' post.pk %}" class="vk-action-btn">
+            <i class="far fa-edit"></i> Редактировать
+        </a>
+        <a href="{% url 'delete_post' post.pk %}" class="vk-action-btn">
+            <i class="far fa-trash-alt"></i> Удалить
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

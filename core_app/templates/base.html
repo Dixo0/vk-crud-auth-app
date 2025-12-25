@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VK-style Blog{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --vk-blue: #4a76a8;
+            --vk-dark: #2c3e50;
+            --vk-light: #f5f6f8;
+            --vk-gray: #939393;
+            --vk-white: #ffffff;
+            --vk-hover: #e1e5eb;
+            --vk-shadow: 0 1px 0 0 #d7d8db, 0 0 0 1px #e3e4e8;
+        }
+
+        body {
+            background-color: var(--vk-light);
+            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Навигация как в VK */
+        .vk-navbar {
+            background-color: var(--vk-blue) !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,.3);
+            padding: 0;
+        }
+
+        .vk-navbar .navbar-brand {
+            color: white;
+            font-weight: 700;
+            font-size: 1.4rem;
+            padding: 15px 20px;
+        }
+
+        .vk-navbar .nav-user {
+            color: white;
+            font-weight: 500;
+        }
+
+        .vk-navbar .btn-vk {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 15px;
+            margin: 0 5px;
+            transition: background-color 0.2s;
+        }
+
+        .vk-navbar .btn-vk:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+
+        /* Основной контейнер как в VK */
+        .vk-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Левая колонка (сайдбар) */
+        .vk-sidebar {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .vk-sidebar-card {
+            background: var(--vk-white);
+            border-radius: 10px;
+            box-shadow: var(--vk-shadow);
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .vk-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: background-color 0.2s;
+        }
+
+        .vk-menu-item:hover {
+            background-color: var(--vk-hover);
+            color: var(--vk-blue);
+        }
+
+        .vk-menu-item i {
+            width: 24px;
+            margin-right: 12px;
+            color: var(--vk-gray);
+        }
+
+        /* Правая колонка (контент) */
+        .vk-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Карточка поста как в VK */
+        .vk-post-card {
+            background: var(--vk-white);
+            border-radius: 10px;
+            box-shadow: var(--vk-shadow);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .vk-post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .vk-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--vk-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+
+        .vk-post-info h5 {
+            margin: 0;
+            font-weight: 600;
+            color: #2a5885;
+        }
+
+        .vk-post-info .time {
+            color: var(--vk-gray);
+            font-size: 0.9rem;
+            margin-top: 3px;
+        }
+
+        .vk-post-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .vk-post-content {
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .vk-post-actions {
+            display: flex;
+            border-top: 1px solid #e7e8ec;
+            padding-top: 15px;
+        }
+
+        .vk-action-btn {
+            display: flex;
+            align-items: center;
+            color: #626d7a;
+            text-decoration: none;
+            margin-right: 25px;
+            transition: color 0.2s;
+        }
+
+        .vk-action-btn:hover {
+            color: var(--vk-blue);
+        }
+
+        .vk-action-btn i {
+            margin-right: 8px;
+        }
+
+        /* Формы в стиле VK */
+        .vk-form-card {
+            background: var(--vk-white);
+            border-radius: 10px;
+            box-shadow: var(--vk-shadow);
+            padding: 25px;
+        }
+
+        .vk-form-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e7e8ec;
+        }
+
+        .vk-form-control {
+            border: 1px solid #d3d9de;
+            border-radius: 6px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+
+        .vk-form-control:focus {
+            border-color: var(--vk-blue);
+            box-shadow: 0 0 0 2px rgba(74, 118, 168, 0.2);
+            outline: none;
+        }
+
+        .vk-btn-primary {
+            background-color: var(--vk-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 25px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .vk-btn-primary:hover {
+            background-color: #3a6399;
+        }
+
+        .vk-btn-secondary {
+            background-color: #f0f2f5;
+            color: #656565;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 25px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .vk-btn-secondary:hover {
+            background-color: #e1e5eb;
+        }
+
+        /* Футер */
+        .vk-footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--vk-gray);
+            font-size: 0.9rem;
+            border-top: 1px solid #e7e8ec;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg vk-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'post_list' %}">
+                <i class="fas fa-users me-2"></i>SocialBlog
+            </a>
+
+            <div class="navbar-nav ms-auto align-items-center">
+                {% if user.is_authenticated %}
+                    <span class="nav-user me-3">
+                        <i class="fas fa-user me-1"></i> {{ user.username }}
+                    </span>
+                    <a href="{% url 'create_post' %}" class="btn btn-vk">
+                        <i class="fas fa-plus me-1"></i> Новый пост
+                    </a>
+                    <a href="{% url 'logout_view' %}" class="btn btn-vk">
+                        <i class="fas fa-sign-out-alt me-1"></i> Выйти
+                    </a>
+                {% else %}
+                    <a href="{% url 'login_view' %}" class="btn btn-vk">
+                        <i class="fas fa-sign-in-alt me-1"></i> Вход
+                    </a>
+                    <a href="{% url 'register_view' %}" class="btn btn-vk">
+                        <i class="fas fa-user-plus me-1"></i> Регистрация
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="vk-container">
+        <div class="vk-sidebar">
+            <div class="vk-sidebar-card">
+                <h6 class="mb-3" style="color: #2c3e50; font-weight: 600;">Меню</h6>
+                <a href="{% url 'post_list' %}" class="vk-menu-item">
+                    <i class="fas fa-newspaper"></i> Новости
+                </a>
+                <a href="{% url 'create_post' %}" class="vk-menu-item">
+                    <i class="fas fa-edit"></i> Создать пост
+                </a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}" class="vk-menu-item">
+                    <i class="fas fa-user"></i> Мой профиль
+                </a>
+                <a href="{% url 'messages' %}" class="vk-menu-item">
+                    <i class="fas fa-envelope"></i> Сообщения
+                </a>
+                <a href="{% url 'communities' %}" class="vk-menu-item">
+                    <i class="fas fa-users"></i> Сообщества
+                </a>
+                <a href="{% url 'settings' %}" class="vk-menu-item">
+                    <i class="fas fa-cog"></i> Настройки
+                </a>
+            </div>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+            <div class="vk-sidebar-card">
+                <h6 class="mb-3" style="color: #2c3e50; font-weight: 600;">Статистика</h6>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Ваши посты:</span>
+                    <span class="fw-bold">{{ user.post_set.count }}</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Дата регистрации:</span>
+                    <span class="fw-bold">{{ user.date_joined|date:"d.m.Y" }}</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <main class="vk-content">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-4">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <footer class="vk-footer">
+        <div class="container">
+            <p>© {% now "Y" %} SocialBlog | Платформа для общения и публикаций</p>
+            <p class="small">Стилизовано под VK для учебного проекта</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

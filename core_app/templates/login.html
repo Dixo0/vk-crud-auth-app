@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход в систему{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vk-form-card">
+            <h5 class="vk-form-title text-center">
+                <i class="fas fa-sign-in-alt me-2"></i>Вход в аккаунт
+            </h5>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <!-- Имя пользователя -->
+                <div class="mb-4">
+                    <label for="id_username" class="form-label fw-bold mb-2">
+                        Имя пользователя
+                    </label>
+                    <input type="text"
+                           name="username"
+                           id="id_username"
+                           class="vk-form-control"
+                           placeholder="Введите ваш логин"
+                           required>
+                </div>
+
+                <!-- Пароль -->
+                <div class="mb-4">
+                    <label for="id_password" class="form-label fw-bold mb-2">
+                        Пароль
+                    </label>
+                    <input type="password"
+                           name="password"
+                           id="id_password"
+                           class="vk-form-control"
+                           placeholder="Введите ваш пароль"
+                           required>
+                </div>
+
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    Неверное имя пользователя или пароль.
+                </div>
+                {% endif %}
+
+                <!-- Скрытое поле next -->
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <!-- Кнопка входа -->
+                <div class="d-grid gap-2 mb-4">
+                    <button type="submit" class="vk-btn-primary">
+                        <i class="fas fa-sign-in-alt me-2"></i>Войти
+                    </button>
+                </div>
+
+                <!-- Ссылки -->
+                <div class="text-center pt-3 border-top">
+                    <p class="mb-2">Нет аккаунта?</p>
+                    <a href="{% url 'register_view' %}" class="vk-btn-secondary">
+                        <i class="fas fa-user-plus me-2"></i>Зарегистрироваться
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

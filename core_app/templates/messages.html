@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Сообщения{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="vk-form-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Диалоги</h5>
+                <button class="vk-btn-primary btn-sm">
+                    <i class="fas fa-plus me-1"></i>Новый
+                </button>
+            </div>
+
+            <div class="mb-3">
+                <input type="text" class="vk-form-control" placeholder="Поиск диалогов...">
+            </div>
+
+            <div class="list-group">
+                {% for i in "12345" %}
+                <a href="#" class="list-group-item list-group-item-action border-0 rounded mb-2">
+                    <div class="d-flex align-items-center">
+                        <div class="vk-avatar me-3">
+                            U{{ i }}
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="mb-0">User {{ i }}</h6>
+                                <small class="text-muted">12:3{{ i }}</small>
+                            </div>
+                            <small class="text-muted">Привет! Как дела?...</small>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="vk-form-card h-100">
+            <div class="d-flex align-items-center mb-4 border-bottom pb-3">
+                <div class="vk-avatar me-3">
+                    U1
+                </div>
+                <div>
+                    <h5 class="mb-0">User 1</h5>
+                    <small class="text-muted">был(а) в сети 5 минут назад</small>
+                </div>
+                <div class="ms-auto">
+                    <button class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary ms-2">
+                        <i class="fas fa-video"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-messages mb-4" style="height: 400px; overflow-y: auto;">
+                {% for message in "12345" %}
+                <div class="mb-3 {% cycle 'text-end' 'text-start' %}">
+                    <div class="d-inline-block p-3 rounded {% cycle 'bg-primary text-white' 'bg-light' %}" 
+                         style="max-width: 70%;">
+                        <div>Сообщение {{ message }}</div>
+                        <small class="{% cycle 'text-white-50' 'text-muted' %}">
+                            {% cycle '12:30' '12:31' '12:32' '12:33' '12:34' %}
+                        </small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="border-top pt-3">
+                <div class="input-group">
+                    <textarea class="form-control" placeholder="Введите сообщение..." rows="2"></textarea>
+                    <button class="vk-btn-primary" type="button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .chat-messages {
+        scrollbar-width: thin;
+        scrollbar-color: #c1c1c1 #f0f2f5;
+    }
+    .chat-messages::-webkit-scrollbar {
+        width: 6px;
+    }
+    .chat-messages::-webkit-scrollbar-track {
+        background: #f0f2f5;
+    }
+    .chat-messages::-webkit-scrollbar-thumb {
+        background-color: #c1c1c1;
+        border-radius: 20px;
+    }
+</style>
+{% endblock %}

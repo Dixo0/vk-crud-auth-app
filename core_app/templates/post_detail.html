@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="vk-post-card">
+    <div class="vk-post-header">
+        <div class="vk-avatar">
+            {{ post.user.username|first|upper }}
+        </div>
+        <div class="vk-post-info">
+            <h5>{{ post.user.username }}</h5>
+            <div class="time">
+                <i class="far fa-clock me-1"></i>Опубликовано {{ post.created_at|date:"d.m.Y в H:i" }}
+                {% if post.updated_at != post.created_at %}
+                <br><i class="fas fa-edit me-1"></i>Изменено {{ post.updated_at|date:"d.m.Y в H:i" }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="vk-post-title">
+        {{ post.title }}
+    </div>
+    
+    <div class="vk-post-content">
+        {{ post.content|linebreaks }}
+    </div>
+    
+    <div class="vk-post-actions">
+        <a href="{% url 'post_list' %}" class="vk-action-btn">
+            <i class="fas fa-arrow-left me-2"></i>К ленте
+        </a>
+        
+        {% if user == post.user %}
+        <a href="{% url 'update_post' post.pk %}" class="vk-action-btn">
+            <i class="far fa-edit me-2"></i>Редактировать
+        </a>
+        <a href="{% url 'delete_post' post.pk %}" class="vk-action-btn">
+            <i class="far fa-trash-alt me-2"></i>Удалить
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="vk-form-card mt-4">
+    <h5 class="vk-form-title">
+        <i class="far fa-comments me-2"></i>Комментарии (0)
+    </h5>
+    <div class="text-center py-4">
+        <p class="text-muted mb-3">Система комментариев в разработке</p>
+        <button class="vk-btn-secondary" disabled>
+            <i class="far fa-comment me-2"></i>Добавить комментарий
+        </button>
+    </div>
+</div>
+{% endblock %}

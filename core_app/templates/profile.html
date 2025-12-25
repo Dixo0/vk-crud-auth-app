@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль {{ profile_user.username }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="vk-form-card">
+            <div class="text-center mb-4">
+                <div class="vk-avatar mx-auto" style="width: 100px; height: 100px; font-size: 2.5rem;">
+                    {{ profile_user.username|first|upper }}
+                </div>
+                <h4 class="mt-3">{{ profile_user.username }}</h4>
+                <p class="text-muted">
+                    <i class="fas fa-calendar-alt me-1"></i>
+                    Участник с {{ profile_user.date_joined|date:"d.m.Y" }}
+                </p>
+            </div>
+
+            <div class="mb-4">
+                <h6 class="border-bottom pb-2 mb-3">Статистика</h6>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Постов:</span>
+                    <span class="fw-bold">{{ post_count }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Подписчиков:</span>
+                    <span class="fw-bold">0</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Подписок:</span>
+                    <span class="fw-bold">0</span>
+                </div>
+            </div>
+
+            {% if user.is_authenticated and user != profile_user %}
+            <div class="text-center">
+                <button class="vk-btn-primary w-100 mb-2">
+                    <i class="fas fa-user-plus me-2"></i>Подписаться
+                </button>
+                <button class="vk-btn-secondary w-100">
+                    <i class="fas fa-envelope me-2"></i>Написать
+                </button>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="mb-0">Посты пользователя</h5>
+            <span class="text-muted">{{ post_count }} публикаций</span>
+        </div>
+
+        {% if user_posts %}
+            {% for post in user_posts %}
+            <div class="vk-post-card mb-3">
+                <div class="vk-post-header">
+                    <div class="vk-avatar">
+                        {{ profile_user.username|first|upper }}
+                    </div>
+                    <div class="vk-post-info">
+                        <h5>{{ profile_user.username }}</h5>
+                        <div class="time">
+                            <i class="far fa-clock me-1"></i>{{ post.created_at|date:"d.m.Y в H:i" }}
+                        </div>
+                    </div>
+                </div>
+                <div class="vk-post-title">
+                    <a href="{% url 'post_detail' post.pk %}" class="text-decoration-none text-dark">
+                        {{ post.title }}
+                    </a>
+                </div>
+                <div class="vk-post-content">
+                    {{ post.content|truncatewords:50|linebreaks }}
+                </div>
+                <div class="vk-post-actions">
+                    <a href="{% url 'post_detail' post.pk %}" class="vk-action-btn">
+                        <i class="far fa-eye me-1"></i> Читать далее
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="vk-form-card text-center py-5">
+                <i class="fas fa-newspaper fa-3x text-muted mb-3"></i>
+                <h5>Пока нет постов</h5>
+                <p class="text-muted">{{ profile_user.username }} еще не публиковал посты</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

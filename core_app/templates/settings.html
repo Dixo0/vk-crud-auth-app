@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Настройки профиля{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="vk-form-card">
+            <h5 class="vk-form-title">
+                <i class="fas fa-cog me-2"></i>Настройки профиля
+            </h5>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+                
+                <div class="mb-4">
+                    <h6 class="border-bottom pb-2 mb-3">Основная информация</h6>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Имя пользователя</label>
+                        <input type="text" class="vk-form-control" value="{{ user.username }}" readonly>
+                        <div class="form-text">Имя пользователя нельзя изменить</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Электронная почта</label>
+                        <input type="email" class="vk-form-control" placeholder="Введите email" value="{{ user.email|default:'' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">О себе</label>
+                        <textarea class="vk-form-control" rows="4" placeholder="Расскажите о себе..."></textarea>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="border-bottom pb-2 mb-3">Смена пароля</h6>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Текущий пароль</label>
+                        <input type="password" class="vk-form-control" placeholder="Введите текущий пароль">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Новый пароль</label>
+                        <input type="password" class="vk-form-control" placeholder="Введите новый пароль">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Подтверждение пароля</label>
+                        <input type="password" class="vk-form-control" placeholder="Повторите новый пароль">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="border-bottom pb-2 mb-3">Приватность</h6>
+                    
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="privateProfile" checked>
+                        <label class="form-check-label" for="privateProfile">
+                            Скрыть профиль от неавторизованных пользователей
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="showEmail">
+                        <label class="form-check-label" for="showEmail">
+                            Показывать email в профиле
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="notifications" checked>
+                        <label class="form-check-label" for="notifications">
+                            Получать уведомления на email
+                        </label>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between pt-3 border-top">
+                    <a href="{% url 'post_list' %}" class="vk-btn-secondary">
+                        <i class="fas fa-times me-2"></i>Отмена
+                    </a>
+                    <button type="submit" class="vk-btn-primary">
+                        <i class="fas fa-save me-2"></i>Сохранить изменения
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

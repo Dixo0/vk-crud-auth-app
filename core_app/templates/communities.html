@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Сообщества{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="mb-0">Сообщества</h5>
+            <button class="vk-btn-primary">
+                <i class="fas fa-plus me-2"></i>Создать сообщество
+            </button>
+        </div>
+
+        <div class="vk-form-card mb-4">
+            <div class="row">
+                <div class="col-md-8">
+                    <input type="text" class="vk-form-control" placeholder="Поиск сообществ...">
+                </div>
+                <div class="col-md-4">
+                    <select class="vk-form-control">
+                        <option>Все категории</option>
+                        <option>ИТ и технологии</option>
+                        <option>Искусство и творчество</option>
+                        <option>Спорт и здоровье</option>
+                        <option>Образование</option>
+                        <option>Развлечения</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h6 class="mb-3">Мои сообщества</h6>
+            <div class="row">
+                {% for i in "123" %}
+                <div class="col-md-4 mb-3">
+                    <div class="vk-form-card h-100">
+                        <div class="text-center">
+                            <div class="vk-avatar mx-auto mb-3" style="width: 80px; height: 80px; font-size: 1.8rem;">
+                                C{{ i }}
+                            </div>
+                            <h6>Сообщество {{ i }}</h6>
+                            <p class="text-muted small">Участников: {{ i }}00</p>
+                            <button class="vk-btn-secondary w-100 btn-sm">
+                                <i class="fas fa-door-open me-1"></i>Перейти
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h6 class="mb-3">Рекомендуемые сообщества</h6>
+            <div class="row">
+                {% for i in "456" %}
+                <div class="col-md-4 mb-3">
+                    <div class="vk-form-card h-100">
+                        <div class="text-center">
+                            <div class="vk-avatar mx-auto mb-3" style="width: 80px; height: 80px; font-size: 1.8rem;">
+                                R{{ i }}
+                            </div>
+                            <h6>Рекомендация {{ i }}</h6>
+                            <p class="text-muted small">Участников: {{ i }}50</p>
+                            <button class="vk-btn-primary w-100 btn-sm">
+                                <i class="fas fa-user-plus me-1"></i>Вступить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div>
+            <h6 class="mb-3">Все сообщества</h6>
+            <div class="row">
+                {% for i in "789" %}
+                <div class="col-md-4 mb-3">
+                    <div class="vk-form-card">
+                        <div class="d-flex align-items-center">
+                            <div class="vk-avatar me-3">
+                                A{{ i }}
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Сообщество {{ i }}</h6>
+                                <small class="text-muted">Участников: {{ i }}20</small>
+                            </div>
+                            <button class="vk-btn-secondary btn-sm">
+                                <i class="fas fa-user-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
